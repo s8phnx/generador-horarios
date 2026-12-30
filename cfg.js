@@ -7,14 +7,17 @@
   data.courses = data.courses
     .filter(c => c.career !== "design")
     .filter(c => !c.isFormationAcademic)
-    .concat(nuevos);
+    .concat(nuevos, window.KINESIOLOGY_COURSES || []);
 
   data.meta = data.meta || {};
-  if (data.meta.careers) data.meta.careers = data.meta.careers.filter(c => c.id !== "design");
+  data.meta.careers = [
+    { id: "engineering", name: "Ingeniería Civil", shortName: "Ingeniería" },
+    { id: "kinesiology", name: "Kinesiología", shortName: "Kinesiología" }
+  ];
   data.meta.formationCourseCount = data.courses.filter(c => c.isFormationAcademic).length;
 
   data.slots = data.slots || [];
-  nuevos.forEach(c => c.options.forEach(o => o.events.forEach(e => e.meetings.forEach(m => {
+  [...nuevos, ...(window.KINESIOLOGY_COURSES || [])].forEach(c => c.options.forEach(o => o.events.forEach(e => e.meetings.forEach(m => {
     if (!data.slots.some(s => s.startMin === m.startMin && s.endMin === m.endMin)) {
       data.slots.push({ start: m.start, end: m.end, time: m.time, startMin: m.startMin, endMin: m.endMin });
     }

@@ -134,7 +134,9 @@ function refreshCareerUI() {
 
   els.courseSearch.placeholder = state.activeCareer === "design"
     ? "Ej: DIS09122 o Cultura del Diseño"
-    : "Ej: CBE2000 o Probabilidades";
+    : state.activeCareer === "kinesiology"
+      ? "Ej: KIN02111 o Morfofunción I"
+      : "Ej: CBE2000 o Probabilidades";
 
   els.courseList.innerHTML = "";
   const datalistValues = new Set();
