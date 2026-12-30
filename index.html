@@ -20,9 +20,9 @@
 
   <header class="hero">
     <div>
-      <p class="eyebrow">Multi-carrera · s8phnx</p>
+      <p class="eyebrow">Ingeniería Civil · s8phnx</p>
       <h1>Generador de horarios</h1>
-      <p class="subtitle">Planifica Ingeniería Civil o Diseño con favoritos, bloqueos, Formación Académica y preferencias de profesores.</p>
+      <p class="subtitle">Planifica Ingeniería Civil con favoritos, bloqueos, Formación Académica y preferencias de profesores.</p>
     </div>
 
     <div class="meta-card">
@@ -35,9 +35,9 @@
 
   <main class="layout">
     <section class="panel controls">
-      <h2>1. Elige carrera y agrega ramos</h2>
+      <h2>1. Agrega tus ramos</h2>
 
-      <label class="career-selector">
+      <label class="career-selector" hidden style="display:none">
         Carrera
         <select id="careerSelect"></select>
         <small>Al cambiar de carrera se limpian los ramos seleccionados, pero se conservan tus favoritos y bloqueos.</small>
@@ -250,12 +250,13 @@
 
   <footer>
     <p>
-      Versión multi-carrera con Ingeniería Civil y Diseño 2-2026. Los favoritos y bloqueos se guardan únicamente en este navegador mediante <code>localStorage</code>.
+      Versión para Ingeniería Civil. Los favoritos y bloqueos se guardan únicamente en este navegador mediante <code>localStorage</code>.
       Los datos se cargan desde <code>data.js</code> y <code>ramos.json</code>.
     </p>
   </footer>
 
   <script src="./data.js"></script>
+  <script src="./cfg.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
